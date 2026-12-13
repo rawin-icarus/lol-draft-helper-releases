@@ -1,0 +1,36 @@
+# Daily pro data snapshot for Draft Helper. Lives in the public releases repo as
+# .github/workflows/snapshot.yml (source of truth: the app repo's tools/snapshot/).
+name: Pro data snapshot
+on:
+  schedule:
+    - cron: "0 21 * * *" # 04:00 Thailand time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: snapshot
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the last 6 months from Leaguepedia
+        run: python3 snapshot/make_snapshot.py pro-data.json
+      - name: Publish to the "data" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A pre-release that is never "latest", so the app updater (releases/latest) ignores it.
+          gh release view data >/dev/null 2>&1 || gh release create data --prerelease --latest=false \
+            --title "Pro data snapshot" \
+            --notes "Daily snapshot of tier-1 pro games for Draft Helper's first start. Data: Leaguepedia (lol.fandom.com), CC BY-SA 3.0."
+          gh release upload data pro-data.json --clobber
+      - name: Keep the schedule alive (GitHub pauses schedules after 60 days without commits)
+        if: github.event_name == 'schedule' && startsWith(github.event.schedule, '0 21')
+        run: |
+          if [ "$(date -u +%d)" = "01" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keep the daily snapshot schedule alive"
+            git push
+          fi
