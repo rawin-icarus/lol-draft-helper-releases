@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft Helper: pro drafts for League of Legends champion select</title>
+<meta name="description" content="Draft Helper is a free Windows app for League of Legends champion select. It shows how tier-1 pro teams drafted, picked and built each champion, from public Leaguepedia data.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+  :root { --bg:#010a13; --panel:#0a1428; --line:#1e2328; --gold-line:#463714; --text:#f0e6d2; --dim:#a09b8c; --gold:#c8aa6e; --teal:#0ac8b9; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color:var(--gold); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  header { border-bottom:1px solid var(--gold-line); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--gold); font-weight:600; font-size:18px; text-decoration:none; }
+  .brand img { width:28px; height:28px; }
+  nav a { color:var(--dim); text-decoration:none; margin-left:22px; font-size:15px; }
+  nav a:hover { color:var(--text); }
+  .hero { text-align:center; padding:64px 0 36px; }
+  h1 { font-size:42px; line-height:1.15; margin:0 0 12px; font-weight:600; }
+  .lead { color:var(--dim); font-size:19px; max-width:640px; margin:0 auto 28px; }
+  .btn { display:inline-block; border:1px solid var(--gold); color:var(--gold); background:#0a1428; padding:12px 28px; font-size:17px; font-weight:600; text-decoration:none; letter-spacing:.02em; }
+  .btn:hover { background:#1e2328; color:var(--text); }
+  .small { color:var(--dim); font-size:14px; margin-top:12px; }
+  figure { margin:0; }
+  .shot img { width:100%; height:auto; display:block; border:1px solid var(--gold-line); }
+  .shot figcaption { color:var(--dim); font-size:14px; margin-top:8px; text-align:center; }
+  .shot a { display:block; }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  h2 { font-size:26px; margin:0 0 18px; font-weight:600; color:var(--gold); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; }
+  .tile { background:var(--panel); border:1px solid var(--line); padding:18px 18px 14px; }
+  .tile h3 { margin:0 0 6px; color:var(--gold); font-size:18px; }
+  .tile p { margin:0; color:var(--dim); font-size:15px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px) { .pair { grid-template-columns:1fr; } h1 { font-size:32px; } nav a:not(.dl) { display:none; } }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.05em; }
+  code { font-family:Consolas, "Cascadia Mono", monospace; font-size:13px; color:var(--text); background:var(--panel); padding:1px 5px; word-break:break-word; }
+  .scroll { overflow-x:auto; }
+  ul { padding-left:20px; margin:8px 0; } li { margin:5px 0; }
+  .note { color:var(--dim); font-size:15px; }
+  .never { background:var(--panel); border-left:3px solid var(--teal); padding:12px 16px; margin-top:18px; }
+  footer { border-top:1px solid var(--gold-line); padding:28px 0 44px; color:var(--dim); font-size:13px; }
+  footer p { margin:6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">Draft Helper</a>
+    <nav><a href="#features">Features</a><a href="#client">In the client</a><a href="#credits">Credits</a><a class="dl" href="#download">Download</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Draft with what the pros do</h1>
+    <p class="lead">A free Windows app for League of Legends champion select. It shows how tier-1 pro teams drafted, picked and built each champion, so your team can prepare and draft with more information.</p>
+    <a class="btn" href="https://github.com/rawin-icarus/lol-draft-helper-releases/releases/latest">Download for Windows</a>
+    <p class="small">Free, no ads, no account. Windows 10 or 11. Updates itself.</p>
+  </div>
+
+  <figure class="shot">
+    <a href="img/live.webp"><img src="img/live.webp" width="1600" height="937" alt="Draft Helper's Live tab during a champion select: the draft board, the champion grid and ranked pick suggestions with reasons"></a>
+    <figcaption>Live: the draft from the League client, with pick suggestions and the reason for each</figcaption>
+  </figure>
+
+  <section id="features" style="margin-top:44px">
+    <h2>What it does</h2>
+    <div class="tiles">
+      <div class="tile"><h3>Prep</h3><p>Plan a draft before your match. Pick and ban suggestions come from tier-1 pro games of the last 6 months, each with its reason: pick rate, win rate, matchups and pairs.</p></div>
+      <div class="tile"><h3>Live</h3><p>During champion select it follows the draft in the League client and shows the same pro information for each turn. It always shows several options, and you choose.</p></div>
+      <div class="tile"><h3>Matchups</h3><p>For any champion, see pro games against each lane opponent, with the runes, summoner spells and items the pros used.</p></div>
+      <div class="tile"><h3>Fearless</h3><p>In a Fearless series it remembers which champions were used in earlier games and greys them out.</p></div>
+    </div>
+    <div class="pair" style="margin-top:22px">
+      <figure class="shot">
+        <a href="img/prep.webp"><img src="img/prep.webp" width="1600" height="937" loading="lazy" alt="Prep tab: a planned draft with a Fearless series bar showing champions used in games 1 and 2"></a>
+        <figcaption>Prep, in game 3 of a Fearless series</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/matchup.webp"><img src="img/matchup.webp" width="1600" height="937" loading="lazy" alt="Matchup tab: pro games of Ezreal with the lane opponent, runes, spells and items of each game"></a>
+        <figcaption>Matchup: how pros played Ezreal, with runes and items</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="client">
+    <h2>What the app does in the League client</h2>
+    <p class="note">Draft Helper talks only to the League client on your own PC. Everything that changes something in the client happens only when you click.</p>
+    <div class="scroll">
+    <table>
+      <tr><th>When</th><th>What</th><th>Client call</th></tr>
+      <tr><td>On start and while running</td><td>Finds the client's local port and login token, the standard way for League client apps.</td><td>Reads the <code>LeagueClientUx.exe</code> command line / lockfile</td></tr>
+      <tr><td>During champion select</td><td>Reads the draft: champion IDs, assigned roles, whose turn it is and the timer. Names, PUUIDs and summoner IDs are ignored, never stored or shown.</td><td><code>GET /lol-champ-select/v1/session</code> and its WebSocket event</td></tr>
+      <tr><td>You click a champion, on your own pick or ban turn</td><td>Hovers that champion, like clicking it in the client. Doesn't lock it.</td><td><code>PATCH /lol-champ-select/v1/session/actions/{id}</code></td></tr>
+      <tr><td>You click Lock in / Ban, on your own turn</td><td>Locks the champion you chose, the same as the client's own Lock in button. Never automatic.</td><td><code>PATCH …/actions/{id}</code> with <code>completed: true</code></td></tr>
+      <tr><td>You click the rune button</td><td>Writes the runes you picked from a pro game to one rune page owned by the app, named "Draft Helper". Your other rune pages are never changed.</td><td><code>GET</code>, <code>DELETE</code> (own page only) and <code>POST /lol-perks/v1/pages</code></td></tr>
+      <tr><td>You click the spells button</td><td>Sets your own two summoner spells.</td><td><code>PATCH /lol-champ-select/v1/session/my-selection</code></td></tr>
+    </table>
+    </div>
+    <div class="never">
+      <strong>It never:</strong> picks, bans or locks by itself, reads game memory, runs during the game, shows or stores other players' names, Riot IDs or PUUIDs, reveals hidden players, or gives in-game advice. It uses no Riot API key.
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p>Get the installer from the latest release on GitHub. The app checks for updates by itself.</p>
+    <a class="btn" href="https://github.com/rawin-icarus/lol-draft-helper-releases/releases/latest">Latest release</a>
+    <p class="note" style="margin-top:16px">The first start downloads the pro game data (about 9 MB). Questions or problems: <a href="https://github.com/rawin-icarus/lol-draft-helper-releases/issues">open an issue on GitHub</a>.</p>
+  </section>
+
+  <section id="credits">
+    <h2>Data and credits</h2>
+    <ul>
+      <li>Pro game data (drafts, runes, spells, items) from <a href="https://lol.fandom.com/">Leaguepedia</a>, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Tier-1 leagues only, last 6 months.</li>
+      <li>Champion names and icons from Riot Games' <a href="https://developer.riotgames.com/docs/lol#data-dragon">Data Dragon</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Draft Helper isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    <p>Draft Helper is a free, independent fan project.</p>
+  </div>
+</footer>
+</body>
+</html>
