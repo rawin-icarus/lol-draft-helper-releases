@@ -20,7 +20,7 @@ DAYS = 183
 LEAGUES = ["LCK 20", "LCK Cup 20", "LPL 20", "LEC 20", "LCS 20", "LTA North 20", "LCP 20", "MSI 20", "Worlds 20", "First Stand 20"]
 
 GAME_FIELDS = ["PB.GameId"] + [f"PB.Team{t}{k}{n}" for t in (1, 2) for k in ("Ban", "Pick", "Role") for n in range(1, 6)] + [
-    "SG.Tournament", "SG.DateTime_UTC", "SG.Patch", "SG.N_GameInMatch", "SG.Winner"]
+    "SG.Tournament", "SG.DateTime_UTC", "SG.Patch", "SG.N_GameInMatch", "PB.Winner"]
 PLAYER_FIELDS = ["SP.GameId", "SP.Side", "SP.Role", "SP.Champion", "SP.Link", "SP.Team", "SP.Kills", "SP.Deaths",
     "SP.Assists", "SP.CS", "SP.Gold", "SP.Items", "SP.Runes", "SP.KeystoneRune", "SP.PrimaryTree",
     "SP.SecondaryTree", "SP.SummonerSpells", "SP.Trinket", "SP.PlayerWin", "SG.Tournament", "SG.DateTime_UTC"]
